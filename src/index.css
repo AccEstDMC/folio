@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Folio Design System — Obsidian / Graphite Hierarchy (never pure #000000)
+   ========================================================================== */
+
+@theme {
+  --color-bg-base: #0A0B0E;
+  --color-bg-elevated: #13151B;
+  --color-bg-card: #1A1D26;
+  --color-bg-hover: #222633;
+  --color-bg-stage: #0E1016;
+
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #B0B8C9;
+  --color-text-muted: #7E879B;
+
+  --color-accent: #6366F1;
+  --color-accent-hover: #818CF8;
+  --color-accent-soft: rgba(99, 102, 241, 0.14);
+
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --bg-base: #0A0B0E;
+  --bg-elevated: #13151B;
+  --bg-card: #1A1D26;
+  --bg-hover: #222633;
+  --bg-stage: #0E1016;
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #B0B8C9;
+  --text-muted: #7E879B;
+
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+}
+
+/* ==========================================================================
+   Base Platform & Mobile-Native Layer
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+    caret-color: var(--accent-hover);
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.32);
+    color: var(--text-primary);
+  }
+
+  /* Eliminate 300ms click delay on interactive elements */
+  button,
+  a,
+  [role="button"],
+  summary,
+  label[for] {
+    touch-action: manipulation;
+  }
+
+  /* Prevent accidental text selection / iOS callout on interactive controls only */
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Prevent iOS Safari auto-zoom when focusing inputs on touch devices */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  /* Crisp keyboard focus ring from palette */
+  :focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 2px;
+  }
+
+  /* Subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+  }
+}
+
+/* ==========================================================================
+   Utility Classes — Numeric, Touch, Safe-Area, Press & Guarded Hover
+   ========================================================================== */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-meta {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.min-h-dvh {
+  min-height: 100dvh;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-bottom-bar {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.scroll-contain {
+  overscroll-behavior: contain;
+}
+
+/* Tactile press feedback (Emil Kowalski / mobile-native) */
+.folio-pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.folio-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+/* Surface helpers */
+.folio-panel {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.folio-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+}
+
+.folio-stage {
+  background-color: var(--bg-stage);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Hover feedback strictly gated to fine hover-capable pointers */
+.folio-interactive {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.folio-interactive:active:not(:disabled) {
+  transform: scale(0.97);
+  background-color: var(--bg-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folio-interactive:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .folio-accent-btn:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .folio-dropzone-surface:hover:not([data-disabled="true"]) {
+    background-color: var(--bg-card);
+    border-color: rgba(129, 140, 248, 0.45);
+  }
+}
+
+.folio-accent-btn {
+  background-color: var(--accent);
+  color: #F3F4F6;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.folio-accent-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .folio-pressable,
+  .folio-interactive,
+  .folio-accent-btn {
+    transition-property: background-color, border-color, color, opacity !important;
+    transition-duration: 120ms !important;
+  }
+
+  .folio-pressable:active,
+  .folio-interactive:active,
+  .folio-accent-btn:active {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Cross-Device Print Engine Stylesheet (#folio-print-root)
+   Hidden on screen; crisp pure-white document pages only on print.
+   ========================================================================== */
+
+#folio-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide entire React app, Sonner toasts, and any non-print siblings */
+  body > *:not(#folio-print-root),
+  #root,
+  [data-sonner-toaster],
+  [data-folio-chrome] {
+    display: none !important;
+  }
+
+  #folio-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .folio-print-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .folio-print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .folio-print-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100vh;
+    object-fit: contain;
+    margin: 0 auto;
+    background: #ffffff;
+  }
+}
